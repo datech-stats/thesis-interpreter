@@ -1,13 +1,12 @@
 import streamlit as st
-import google.generativeai as genai
+from google import genai
 
 st.set_page_config(page_title="Thesis Results Interpreter", page_icon="📊")
 st.title("📊 Thesis Results Interpreter")
 st.write("Paste your table. Get a thesis-ready paragraph for Chapter 4.")
 st.caption("By DaTech Stats - First table free on WhatsApp")
 
-genai.configure(api_key=st.secrets["GEMINI_API_KEY"])
-model = genai.GenerativeModel("gemini-2.5-flash")
+client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
 
 MASTER = """
 You are a statistical editor for a thesis.
@@ -34,7 +33,10 @@ if st.button("Interpret My Table", type="primary"):
     else:
         with st.spinner("Writing your paragraph..."):
             prompt = f"{MASTER}\n\n{TEMPLATES[test_type]}\n\nTable:\n{table}"
-            response = model.generate_content(prompt)
+            response = client.models.generate_content(
+                model="gemini-2.5-flash",
+                contents=prompt
+            )
             result = response.text
             st.success("Copy this into your thesis:")
             st.write(result)
