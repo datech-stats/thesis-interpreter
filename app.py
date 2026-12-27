@@ -7,7 +7,7 @@ st.write("Paste your table. Get a thesis-ready paragraph for Chapter 4.")
 st.caption("By DaTech Stats - First table free on WhatsApp")
 
 genai.configure(api_key=st.secrets["GEMINI_API_KEY"])
-model = genai.GenerativeModel("gemini-1.5-flash")
+model = genai.GenerativeModel("gemini-2.5-flash")
 
 MASTER = """
 You are a statistical editor for a thesis.
