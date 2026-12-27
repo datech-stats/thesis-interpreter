@@ -28,7 +28,7 @@ if st.button("Interpret My Table", type="primary"):
         with st.spinner("Writing your paragraph..."):
             prompt = MASTER + "\n\n" + TEMPLATES[test_type] + "\n\nTable:\n" + table
             try:
-                response = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
+                response = client.models.generate_content(model="gemini-3.5-flash-lite", contents=prompt)
                 result = response.text
                 st.success("Copy this into your thesis:")
                 st.write(result)
