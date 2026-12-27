@@ -33,11 +33,15 @@ if st.button("Interpret My Table", type="primary"):
     else:
         with st.spinner("Writing your paragraph..."):
             prompt = f"{MASTER}\n\n{TEMPLATES[test_type]}\n\nTable:\n{table}"
-            response = client.models.generate_content(
-                model="gemini-2.5-flash",
-                contents=prompt
-            )
-            result = response.text
-            st.success("Copy this into your thesis:")
+                        try:
+                response = client.models.generate_content(
+                    model="gemini-2.5-flash",
+                    contents=prompt
+                )
+                result = response.text
+            except Exception as e:
+                st.error(f"Google error: {e}")
+                st.stop()            
+                st.success("Copy this into your thesis:")
             st.write(result)
             st.download_button("Download", result, "interpretation.txt")
